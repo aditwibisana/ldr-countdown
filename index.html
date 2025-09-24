@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Countdown Pertemuan 💑 — 4 Nov 2025</title>
+  <meta name="description" content="Situs statis untuk menghitung mundur pertemuan dua orang LDR hingga 4 November 2025, lengkap dengan galeri foto by URL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#1c1642; --bg2:#2c1a63; --accent:#a78bfa; --soft:#ffffffcc; --hard:#fff;
+      --chip:#2b205b; --muted:#cabffd;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--hard);
+      background: radial-gradient(1200px 600px at 80% 0%, #3b1f73 0%, rgba(59,31,115,0) 60%),
+                 radial-gradient(900px 600px at 10% 20%, #1a1745 0%, rgba(26,23,69,0) 60%),
+                 linear-gradient(160deg, var(--bg1), var(--bg2));
+      background-attachment: fixed;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 24px}
+    .title{
+      display:flex;flex-direction:column;gap:6px
+    }
+    h1{margin:0;font-size:clamp(24px,4vw,40px);font-weight:700;letter-spacing:0.3px}
+    .subtitle{opacity:.85;font-weight:400}
+    .card{
+      background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(6px); border-radius:20px; padding:22px
+    }
+    .countdown{
+      display:grid;grid-template-columns:repeat(4, minmax(120px,1fr)); gap:14px; margin-top:16px
+    }
+    .unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.12)}
+    .num{font-size:clamp(32px,6vw,56px);font-weight:700;line-height:1}
+    .label{font-size:14px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .chip{background:var(--chip);border:1px solid rgba(255,255,255,0.1);padding:10px 14px;border-radius:999px;font-size:14px;color:var(--soft)}
+    .center{display:flex;align-items:center;justify-content:center;text-align:center}
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.countdown{grid-template-columns:repeat(2,1fr)}}
+
+    .gallery{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+    .gallery img{width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:#120f2d;cursor:pointer}
+    .empty{color:#d5cffc;opacity:.8;text-align:center;padding:28px}
+
+    .footer{margin:28px 0 12px;opacity:.7;font-size:13px}
+
+    /* Modal */
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,24,.8);backdrop-filter:blur(6px);z-index:50}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(96vw,1100px);max-height:86vh;border-radius:16px;border:1px solid rgba(255,255,255,0.15)}
+    .closeBtn{position:absolute;top:16px;right:16px;border:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:10px 14px;border-radius:12px;cursor:pointer}
+
+    /* Confetti hearts */
+    .heart{position:fixed;top:-40px;font-size:20px;animation:fall 4.5s linear forwards;pointer-events:none}
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+    a.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#1c1642;background:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:600}
+    .btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+    .btn small{opacity:.7;font-weight:500}
+    code.kbd{padding:2px 6px;border-radius:6px;background:#2b205b;border:1px solid rgba(255,255,255,.1)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title">
+        <h1>Countdown Pertemuan 💜</h1>
+        <div class="subtitle">Menuju momen spesial di <strong>4 November 2025</strong> (WIB/WITA: GMT+7)</div>
+      </div>
+      <div class="actions">
+        <a class="btn" id="editBtn" href="#">Konfigurasi</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <div class="center" style="flex-direction:column;gap:10px">
+          <div style="font-size:clamp(18px,3vw,22px);opacity:.9">⏳ Menghitung mundur untuk
+            <span id="names" style="font-weight:700">Bayu & Mba Asrii Galak</span>
+          </div>
+          <div class="countdown" id="countdown">
+            <div class="unit"><div class="num" id="days">0</div><div class="label">Hari</div></div>
+            <div class="unit"><div class="num" id="hours">0</div><div class="label">Jam</div></div>
+            <div class="unit"><div class="num" id="mins">0</div><div class="label">Menit</div></div>
+            <div class="unit"><div class="num" id="secs">0</div><div class="label">Detik</div></div>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:clamp(18px,3vw,26px);font-weight:700;margin-bottom:8px">📅 Detail Pertemuan</div>
+        <div style="opacity:.9;line-height:1.8">
+          <div><strong>Tanggal:</strong> 4 November 2025</div>
+          <div><strong>Waktu target:</strong> <span id="targetTimeLabel">00:00</span> WIB/WITA (UTC+7)</div>
+          <div><strong>Lokasi:</strong> <span id="placeLabel">Manado, Indonesia</span></div>
+        </div>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip">#LDR</span>
+          <span class="chip">#SeeYouSoon</span>
+          <span class="chip">#November4</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:22px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px">
+        <div style="font-size:clamp(18px,3vw,26px);font-weight:700">🖼️ Galeri Kenangan</div>
+        <a class="btn secondary" href="#" id="refreshGallery">Muat Ulang</a>
+      </div>
+      <div id="gallery" class="gallery"></div>
+      <div id="galleryEmpty" class="empty" style="display:none">Belum ada gambar. Tambahkan file ke direktori galeri atau edit <code class="kbd">CONFIG.IMAGES</code>.</div>
+      <div style="margin-top:14px;opacity:.8;font-size:13px">
+        <strong>Catatan:</strong> Untuk situs statis (mis. GitHub Pages), listing otomatis isi folder biasanya <em>tidak diizinkan</em>.
+        Solusi: sediakan <code class="kbd">gallery.json</code> (array nama file) di folder galeri, <em>atau</em> isi daftar file pada <code class="kbd">CONFIG.IMAGES</code>.
+      </div>
+    </section>
+
+    <div class="footer">Made with 💜 by Adit</div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="closeBtn" id="closeLightbox">Tutup</button>
+    <img alt="preview" id="lightboxImg" />
+  </div>
+
+  <script>
+    // ==========================
+    // CONFIG — tinggal edit ini
+    // ==========================
+    const CONFIG = {
+      names: "Bayu & Mba Asrii Galak",
+      targetISO: "2025-11-04T00:00:00+07:00",
+      place: "Manado, Indonesia",
+
+      // ===================
+      // Konfigurasi galeri
+      // ===================
+      GALLERY_BASE: "images", 
+      TRY_FETCH_JSON_INDEX: true,
+      IMAGES: [
+        "1.jpg", "2.jpeg", "3.jpeg", "4.jpeg", "5.jpeg"
+      ],
+      USE_SEQUENTIAL: false, 
+      SEQ_PATTERN: "img-###.jpg", 
+      SEQ_START: 1,
+      SEQ_END: 12,
+
+      celebrateOnZero: true,
+    };
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minsEl = document.getElementById('mins');
+    const secsEl = document.getElementById('secs');
+    const chipsEl = document.getElementById('chips');
+
+    const namesEl = document.getElementById('names');
+    const placeLabel = document.getElementById('placeLabel');
+    const targetTimeLabel = document.getElementById('targetTimeLabel');
+
+    function pad(n){return String(n).padStart(2,'0')}
+
+    function updateHeader(){
+      namesEl.textContent = CONFIG.names;
+      placeLabel.textContent = CONFIG.place;
+      const t = new Date(CONFIG.targetISO);
+      targetTimeLabel.textContent = pad(t.getHours())+":"+pad(t.getMinutes());
+
+      chipsEl.innerHTML = '';
+      const now = new Date();
+      const diff = (new Date(CONFIG.targetISO)) - now;
+      const totalDays = Math.max(0, Math.ceil(diff / (1000*60*60*24)));
+      addChip(`Target: ${t.toLocaleString([], {hour12:false})}`);
+      addChip(`Sisa ± ${totalDays} hari`);
+    }
+
+    function addChip(text){
+      const s = document.createElement('span');
+      s.className = 'chip';
+      s.textContent = text;
+      chipsEl.appendChild(s);
+    }
+
+    function tick(){
+      const now = new Date();
+      const target = new Date(CONFIG.targetISO);
+      let ms = target - now;
+      if(ms < 0){ ms = 0; if(CONFIG.celebrateOnZero) celebrate(); }
+
+      const sec = Math.floor(ms/1000);
+      const days = Math.floor(sec/86400);
+      const hours = Math.floor((sec%86400)/3600);
+      const mins = Math.floor((sec%3600)/60);
+      const secs = sec%60;
+
+      daysEl.textContent = days;
+      hoursEl.textContent = pad(hours);
+      minsEl.textContent = pad(mins);
+      secsEl.textContent = pad(secs);
+    }
+
+    let confettiDone=false;
+    function celebrate(){
+      if(confettiDone) return; confettiDone=true;
+      for(let i=0;i<60;i++){
+        setTimeout(()=>{
+          const el=document.createElement('div');
+          el.className='heart';
+          el.textContent = Math.random()<0.5 ? '💜' : '💖';
+          el.style.left = Math.random()*100+'vw';
+          el.style.animationDuration = (3.5+Math.random()*2)+'s';
+          document.body.appendChild(el);
+          setTimeout(()=>el.remove(), 6000);
+        }, i*60);
+      }
+      addChip('Waktunya bertemu! 🥳');
+    }
+
+    const galleryEl = document.getElementById('gallery');
+    const galleryEmpty = document.getElementById('galleryEmpty');
+
+    async function loadGallery(){
+      galleryEl.innerHTML = '';
+      galleryEmpty.style.display='none';
+
+      let files = CONFIG.IMAGES.slice();
+
+      if(files.length===0){
+        galleryEmpty.style.display='block';
+        return;
+      }
+
+      for(const f of files){
+        const url = CONFIG.GALLERY_BASE.replace(/\/$/,'') + '/' + f.replace(/^\//,'');
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.src = url;
+        img.alt = f;
+        img.addEventListener('click', ()=>openLightbox(url));
+        galleryEl.appendChild(img);
+      }
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightboxBtn = document.getElementById('closeLightbox');
+    function openLightbox(url){ lightboxImg.src=url; lightbox.classList.add('open'); }
+    function closeLightbox(){ lightbox.classList.remove('open'); lightboxImg.removeAttribute('src'); }
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) closeLightbox(); });
+
+    document.getElementById('editBtn').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const n = prompt('Nama pasangan (mis. Bayu & Dia):', CONFIG.names);
+      if(n!==null){ CONFIG.names = n; }
+      const t = prompt('Target ISO (YYYY-MM-DDTHH:mm:ss+07:00):', CONFIG.targetISO);
+      if(t!==null){ CONFIG.targetISO = t; }
+      const p = prompt('Lokasi (opsional):', CONFIG.place);
+      if(p!==null){ CONFIG.place = p; }
+      updateHeader();
+    });
+
+    updateHeader();
+    tick();
+    setInterval(tick, 1000);
+    loadGallery();
+    document.getElementById('refreshGallery').addEventListener('click', (e)=>{e.preventDefault();loadGallery();});
+  </script>
+</body>
+</html>
